@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --color-bg: #06080f;
+  --color-bg-slide: #0a0e1a;
+  --color-accent-cyan: #00e5ff;
+  --color-accent-cyan-dim: rgba(0, 229, 255, 0.12);
+  --color-accent-amber: #ffab40;
+  --color-accent-amber-dim: rgba(255, 171, 64, 0.10);
+  --color-accent-green: #69f0ae;
+  --color-accent-green-dim: rgba(105, 240, 174, 0.10);
+  --color-accent-purple: #b388ff;
+  --color-accent-purple-dim: rgba(179, 136, 255, 0.10);
+  --color-accent-rose: #ff5277;
+  --color-accent-rose-dim: rgba(255, 82, 119, 0.10);
+  --color-text-primary: #f0f2ff;
+  --color-text-secondary: #b0b8d0;
+  --color-text-muted: #6b7394;
+  --color-text-desc: #c4cbe0;
+  --color-text-sub: #b8c0d8;
+  --color-text-label: #8a93b5;
+  --color-text-comment: #7a84a6;
+  --color-border: rgba(99, 120, 180, 0.16);
+  --color-border-tag: rgba(99, 120, 180, 0.22);
+
+  --font-sans: "Outfit", "Noto Sans Thai", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-drift-reverse: drift 28s ease-in-out infinite reverse;
+  --animate-drift-delayed: drift 18s ease-in-out infinite 4s;
+  --animate-pulse-dot: pulse-dot 2.5s ease-in-out infinite;
+  --animate-gradient-shift: gradient-shift 6s ease-in-out infinite;
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(25px, -35px) scale(1.04); }
+    66% { transform: translate(-20px, 25px) scale(0.96); }
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+    50% { opacity: 0.6; box-shadow: 0 0 0 5px transparent; }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+/* ─── Base ─── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Background Grid ─── */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ─── Gradient Text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple), var(--color-accent-amber));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+/* ─── Slide transitions ─── */
+.slide-enter {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.slide-exit-up {
+  opacity: 0;
+  transform: scale(0.92) translateY(-40px);
+}
+
+.slide-hidden {
+  opacity: 0;
+  transform: scale(0.92) translateY(30px);
+}
+
+/* ─── Staggered animations ─── */
+.anim {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-active .anim {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-active .anim-d1 { transition-delay: 0.12s; }
+.slide-active .anim-d2 { transition-delay: 0.24s; }
+.slide-active .anim-d3 { transition-delay: 0.36s; }
+.slide-active .anim-d4 { transition-delay: 0.48s; }
+.slide-active .anim-d5 { transition-delay: 0.60s; }
+.slide-active .anim-d6 { transition-delay: 0.72s; }
+.slide-active .anim-d7 { transition-delay: 0.84s; }
+
+/* ─── Icon box variants ─── */
+.icon-box-cyan {
+  background: var(--color-accent-cyan-dim);
+  color: var(--color-accent-cyan);
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.15);
+}
+.icon-box-amber {
+  background: var(--color-accent-amber-dim);
+  color: var(--color-accent-amber);
+  box-shadow: 0 0 0 1px rgba(255, 171, 64, 0.15);
+}
+.icon-box-green {
+  background: var(--color-accent-green-dim);
+  color: var(--color-accent-green);
+  box-shadow: 0 0 0 1px rgba(105, 240, 174, 0.15);
+}
+.icon-box-purple {
+  background: var(--color-accent-purple-dim);
+  color: var(--color-accent-purple);
+  box-shadow: 0 0 0 1px rgba(179, 136, 255, 0.15);
+}
+.icon-box-rose {
+  background: var(--color-accent-rose-dim);
+  color: var(--color-accent-rose);
+  box-shadow: 0 0 0 1px rgba(255, 82, 119, 0.15);
+}
+
+/* ─── Terminal cursor ─── */
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--color-accent-cyan);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+/* ─── Logo shine ─── */
+.logo-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.2));
+}
+
+/* ─── Progress bar gradient ─── */
+.progress-gradient {
+  background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-purple));
+}
+
+/* ─── Indicator active ─── */
+.indicator-active {
+  background: var(--color-accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
